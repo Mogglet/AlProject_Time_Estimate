@@ -1,0 +1,17 @@
+pageextension 50103 Menu extends "Order Processor Role Center"
+{
+    actions
+    {
+        addlast(sections)
+        {
+            group(Projects)
+            {
+                action("Projects list")
+                {
+                    RunObject = page "Project Page";
+                    ApplicationArea = All;
+                }
+            }
+        }
+    }
+}
