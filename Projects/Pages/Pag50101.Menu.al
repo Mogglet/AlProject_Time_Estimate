@@ -11,6 +11,11 @@ pageextension 50103 Menu extends "Order Processor Role Center"
                     RunObject = page "Project Page";
                     ApplicationArea = All;
                 }
+                action("Time Entries")
+                {
+                    RunObject = page "Time Entries";
+                    ApplicationArea = All;
+                }
             }
         }
     }
