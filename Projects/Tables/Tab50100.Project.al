@@ -45,7 +45,7 @@ table 50100 Project
         }
     }
 
-
+    
     trigger OnInsert()
     var
         ProjectSetup: Record "Project Setup";
@@ -63,5 +63,22 @@ table 50100 Project
                 ProjectSetup."Project Nos."
             );
         end;
+    end;
+
+    procedure UpdateHours()
+    var
+        TimeEntry: Record "Time Entry";
+    begin
+        "Hours Used" := 0;
+
+        TimeEntry.SetRange("Project No.", "No.");
+        TimeEntry.SetRange(Posted, false);
+
+        if TimeEntry.FindSet() then
+            repeat
+                "Hours Used" += TimeEntry.Hours;
+            until TimeEntry.Next() = 0;
+
+        "Hours Remaining" := "Estimated Hours Total" - "Hours Used";
     end;
 }
